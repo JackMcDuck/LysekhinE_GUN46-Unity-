@@ -228,6 +228,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _focusMesh: {fileID: 1020710326074085237}
   _selectMesh: {fileID: 3156645628926592348}
+  Unit: {fileID: 0}
 --- !u!1 &8418346112741015863
 GameObject:
   m_ObjectHideFlags: 0

@@ -8,13 +8,14 @@ public class Cell : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     [SerializeField] private MeshRenderer _focusMesh;
     [SerializeField] private MeshRenderer _selectMesh;
     public Unit Unit;
-
+    public Vector2Int Coord { get; set; }
 
     public event Action<Cell> OnPointerClickEvent;
 
     public void OnPointerClick(PointerEventData eventData)
     {
-        
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        OnPointerClickEvent?.Invoke(this);
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -27,15 +28,17 @@ public class Cell : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
         _focusMesh.enabled = false;
     }
 
-    private void SetSelect(Material material)
+    public void SetSelect(Material material)
     {
-        _selectMesh.material = material;
+        _selectMesh.sharedMaterial = material;
         _selectMesh.enabled = true;
     }
 
-    private void ResetSelect()
+    public void ResetSelect()
     {
-        _selectMesh.enabled = false;        
+        _selectMesh.enabled = false;     
     }
+
+    public void ResetFocus() => _focusMesh.enabled = false;
 
 }
