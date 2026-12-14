@@ -2995,7 +2995,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 22400762, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 0.000038146973
+      value: 0.00005722046
       objectReference: {fileID: 0}
     - target: {fileID: 22414360, guid: 67117722a812a2e46ab8cb8eafbf5f5e, type: 3}
       propertyPath: m_AnchoredPosition.x
@@ -3353,7 +3353,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _player1Prefab: {fileID: 2344552300185365113, guid: ef49eb65445604930b2e47b4f501a979, type: 3}
   _player2Prefab: {fileID: 2344552300185365113, guid: 6ed62af84f3614b1aa1ed36e04a46a2c, type: 3}
-  _palette: {fileID: 11400000, guid: f8f9420a34388417cbac1362bfc3107a, type: 2}
+  _palette: {fileID: 11400000, guid: d3156375856d04724966b961b2433207, type: 2}
 --- !u!1001 &804495018
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4141,7 +4141,6 @@ MonoBehaviour:
   _confirm: {fileID: -428211967478936455, guid: 86af49729ca464a9f9ec411ab968aef3, type: 3}
   _cancel: {fileID: 6287343616893809703, guid: 86af49729ca464a9f9ec411ab968aef3, type: 3}
   _turnPanel: {fileID: 253255906}
-  _palette: {fileID: 11400000, guid: f8f9420a34388417cbac1362bfc3107a, type: 2}
 --- !u!1001 &997988167
 PrefabInstance:
   m_ObjectHideFlags: 0

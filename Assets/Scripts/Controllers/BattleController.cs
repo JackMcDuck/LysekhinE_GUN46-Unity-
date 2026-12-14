@@ -12,8 +12,6 @@ public class BattleController : MonoBehaviour
     [SerializeField] private InputActionReference _cancel;
     [SerializeField] private TurnPanel _turnPanel;
     private CellPaletteSettings _palette;
-
-
     private CheckersCommand _command;
     private MoveFinder _finder;
     private Team _team = Team.Player1;

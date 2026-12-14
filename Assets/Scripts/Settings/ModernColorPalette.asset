@@ -16,7 +16,7 @@ MonoBehaviour:
   <SelectCell>k__BackingField: {fileID: 2100000, guid: cd8d2fb417efa4dddb1a54530bd6594c, type: 2}
   <CellToAttack>k__BackingField: {fileID: 2100000, guid: 251867e5fdb424a2c8c4de00d3332fe3, type: 2}
   <AttackingCell>k__BackingField: {fileID: 2100000, guid: e4d9f83ba8d544e01bab983ca937cfa4, type: 2}
-  <Player1>k__BackingField: {fileID: 2100000, guid: 8b2845c71aeb9456995b873024969c6b, type: 2}
-  <Player2>k__BackingField: {fileID: 2100000, guid: 8400b6175468e414fafce1f3c2b5910b, type: 2}
-  <LightCell>k__BackingField: {fileID: 2100000, guid: 5c4056c3d13484bb081a5616a478ef58, type: 2}
-  <DarkCell>k__BackingField: {fileID: 2100000, guid: 4d286982e4c254a9886be206408b137a, type: 2}
+  <Player1>k__BackingField: {fileID: 2100000, guid: e0829e314bdef4296bee289fc470ba67, type: 2}
+  <Player2>k__BackingField: {fileID: 2100000, guid: 5ccc687009a424046bb8abff621737db, type: 2}
+  <LightCell>k__BackingField: {fileID: 2100000, guid: 7c8000ad4e3554f5b87c98f87b5420cc, type: 2}
+  <DarkCell>k__BackingField: {fileID: 2100000, guid: f00bdcf894b4f42199fc17929ebcd7a8, type: 2}
