@@ -5,8 +5,6 @@ using static Primitives;
 
 public class Unit : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, IPointerExitHandler
 {
-    //private Cell _currentCell;
-
     [SerializeField] private Team _team;
     [SerializeField] private GameObject _crown;
 

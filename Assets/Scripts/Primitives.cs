@@ -7,6 +7,6 @@ public static class Primitives
     }
 
     public enum Team { Player1, Player2 }
-    public enum UnitType { Man, King }        // шашка и дамка
+    public enum UnitType { Man, King }
     public enum GameStatus { Select, Move, Busy }
 }

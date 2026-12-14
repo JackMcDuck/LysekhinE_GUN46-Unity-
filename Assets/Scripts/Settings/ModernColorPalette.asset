@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7661f8510f19740d6bbd3b5ded55fc3c, type: 3}
+  m_Name: ModernColorPalette
+  m_EditorClassIdentifier: 
+  <MoveCell>k__BackingField: {fileID: 2100000, guid: 04439af34eef7461cb26babc00bc98c4, type: 2}
+  <SelectCell>k__BackingField: {fileID: 2100000, guid: cd8d2fb417efa4dddb1a54530bd6594c, type: 2}
+  <CellToAttack>k__BackingField: {fileID: 2100000, guid: 251867e5fdb424a2c8c4de00d3332fe3, type: 2}
+  <AttackingCell>k__BackingField: {fileID: 2100000, guid: e4d9f83ba8d544e01bab983ca937cfa4, type: 2}
+  <Player1>k__BackingField: {fileID: 2100000, guid: 8b2845c71aeb9456995b873024969c6b, type: 2}
+  <Player2>k__BackingField: {fileID: 2100000, guid: 8400b6175468e414fafce1f3c2b5910b, type: 2}
+  <LightCell>k__BackingField: {fileID: 2100000, guid: 5c4056c3d13484bb081a5616a478ef58, type: 2}
+  <DarkCell>k__BackingField: {fileID: 2100000, guid: 4d286982e4c254a9886be206408b137a, type: 2}

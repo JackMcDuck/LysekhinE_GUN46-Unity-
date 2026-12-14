@@ -1,22 +1,21 @@
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
+using static Primitives;
 
 public class CheckersCommand : IGameplayCommand
 {
     private readonly Battlefield _field;
-    private readonly Material _selected;
-    private readonly Material _available;
+    private readonly CellPaletteSettings _palette;
 
     private List<Move> _moves;
     private Unit _unit;
     private Cell _target;
 
-    public CheckersCommand(Battlefield field, Material selected, Material available)
+    public CheckersCommand(Battlefield field, CellPaletteSettings palette)
     {
         _field = field;
-        _selected = selected;
-        _available = available;
+        _palette = palette;
     }
 
     public void Begin(List<Move> moves)
@@ -85,32 +84,37 @@ public class CheckersCommand : IGameplayCommand
             cell.ResetSelect();   
         }
 
-        if(_unit == null)
+        if(Status == GameStatus.Move)
         {
-            foreach (var m in _moves)
+            var mustAttack = _moves.Any(m => m.Unit == _unit && m.Captured != null);
+
+            _unit.Cell.SetSelect(mustAttack ? _palette.AttackingCell : _palette.SelectCell);
+
+            if(_target != null)
             {
-                if(m.Captured == null) continue;
-
-                m.Unit.Cell.SetSelect(_selected);
-                m.To.SetSelect(_available);
+                _target.SetSelect(_palette.SelectCell);
+                return;
             }
-            return;
-        }
 
-        _unit.Cell.SetSelect(_selected);
-
-        if(_target != null)
-        {
-            _target.SetSelect(_selected);
-            return;
-        }
-
-        foreach (var m in _moves)
-        {
-            if(m.Unit == _unit)
+            foreach (var m in _moves.Where(m => m.Unit == _unit))
             {
-                m.To.SetSelect(_available);
+                m.To.SetSelect(m.Captured == null
+                    ? _palette.MoveCell
+                    : _palette.CellToAttack);
             }
+
+            return;
+
+        }
+        foreach (var m in _moves.Where(m => m.Captured != null))
+        {
+            m.Unit.Cell.SetSelect(_palette.AttackingCell);
+            m.To.SetSelect(_palette.CellToAttack);
         }
     }
+
+    public GameStatus Status =>
+        _moves.Count == 0 ? GameStatus.Busy
+        : _unit == null ? GameStatus.Select
+        : GameStatus.Move;
 }

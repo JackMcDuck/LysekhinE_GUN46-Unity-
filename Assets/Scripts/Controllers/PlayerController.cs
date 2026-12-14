@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    [SerializeField] private float _duration = 0.3f;
+    [SerializeField] private float _animationDuration = 0.3f;
 
     public bool IsBusy {get; private set; }
     
@@ -21,9 +21,9 @@ public class PlayerController : MonoBehaviour
         var start = unit.transform.position;
         var end = move.To.transform.position + (start - unit.Cell.transform.position);
 
-        for(float t = 0; t < _duration; t += Time.deltaTime)
+        for(float t = 0; t < _animationDuration; t += Time.deltaTime)
         {
-            unit.transform.position = Vector3.Lerp(start, end, t / _duration);
+            unit.transform.position = Vector3.Lerp(start, end, t / _animationDuration);
             yield return null;
         }
         unit.transform.position = end;

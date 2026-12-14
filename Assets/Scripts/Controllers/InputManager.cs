@@ -44,7 +44,6 @@ public class InputManager : MonoBehaviour
 
     private IEnumerator Restarter()
     {
-        Debug.Log("Coroutine started");
         for (float i = 0; i < _restartTimer; i += Time.deltaTime)
         {
             _restartBG.fillAmount = i / _restartTimer;

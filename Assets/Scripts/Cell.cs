@@ -7,7 +7,8 @@ public class Cell : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
 
     [SerializeField] private MeshRenderer _focusMesh;
     [SerializeField] private MeshRenderer _selectMesh;
-    public Unit Unit;
+    [SerializeField] private MeshRenderer _cellMesh;
+    public Unit Unit { get; set; }
     public Vector2Int Coord { get; set; }
 
     public event Action<Cell> OnPointerClickEvent;
@@ -40,5 +41,8 @@ public class Cell : MonoBehaviour, IPointerEnterHandler, IPointerClickHandler, I
     }
 
     public void ResetFocus() => _focusMesh.enabled = false;
+
+    public void SetColor(Material material) =>
+        _cellMesh.sharedMaterial = material;
 
 }

@@ -10,9 +10,9 @@ public class BattleController : MonoBehaviour
     [SerializeField] private PlayerController _player;
     [SerializeField] private InputActionReference _confirm;
     [SerializeField] private InputActionReference _cancel;
-    [SerializeField] private Material _selected;
-    [SerializeField] private Material _available;
     [SerializeField] private TurnPanel _turnPanel;
+    private CellPaletteSettings _palette;
+
 
     private CheckersCommand _command;
     private MoveFinder _finder;
@@ -20,8 +20,9 @@ public class BattleController : MonoBehaviour
 
     private void Start()
     {
+        _palette = _field.Palette;
         _finder = new MoveFinder(_field);
-        _command = new CheckersCommand(_field, _selected, _available);
+        _command = new CheckersCommand(_field, _palette);
 
         _field.OnCellClicked += OnCellClicked;
         _confirm.action.performed += OnConfirm;
@@ -86,7 +87,6 @@ public class BattleController : MonoBehaviour
         _team = _team == Team.Player1 ? Team.Player2 : Team.Player1;
         StartTurn();
     }
-
 
     private void OnDestroy()
     {
